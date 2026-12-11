@@ -1,0 +1,38 @@
+%% SPDX-License-Identifier: Apache-2.0
+%% Datenmodell wie in schema.sql. Alle Tabellen ausser den Stammdaten sind nur zum Einfügen.
+erDiagram
+  ANFRAGE ||--o{ OFFERTE : "erhält"
+  ANFRAGE ||--o{ AUSFUEHRUNGSNACHWEIS : "belegt"
+  RATE ||--|{ CHARGE : "hat"
+  RATE ||--o{ RATE_SNAPSHOT_EINTRAG : "eingefroren in"
+  RATE_SNAPSHOT ||--|{ RATE_SNAPSHOT_EINTRAG : "enthält"
+  FX_SNAPSHOT ||--|{ FX_KURS : "enthält"
+  FX_SNAPSHOT ||--o{ RATE_SNAPSHOT : "gilt für"
+  RATE_SNAPSHOT ||--o{ OFFERTE : "Grundlage"
+  RATE ||--o{ OFFERTE : "gewählt"
+  POLICY ||--o{ OFFERTE : "regelt"
+  POLICY ||--o{ AUSFUEHRUNGSNACHWEIS : "Version"
+  OFFERTE ||--o{ BUCHUNG : "Versuch"
+  ALLOKATION ||--o{ ALLOKATION_EREIGNIS : "Erfüllung"
+  ALLOKATION ||--o{ ALLOKATION_PROGNOSE : "Prognose"
+  RATE {
+    text rate_id PK
+    int version PK
+    text quelle
+    text gueltig_von
+    text gueltig_bis
+    text erfasst_am
+  }
+  OFFERTE {
+    text offerte_id PK
+    int version PK
+    text art
+    text verkauf
+    text gueltig_bis
+  }
+  AUSFUEHRUNGSNACHWEIS {
+    text nachweis_id PK
+    text eingabe_sha256
+    text nachweis_sha256
+    text inhalt_json
+  }

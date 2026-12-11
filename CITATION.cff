@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the companion working paper."
+title: "Smart Order Routing Kit for Forwarders"
+type: software
+version: "1.0"
+doi: "10.5281/zenodo.25084336"
+license: Apache-2.0
+authors:
+  - family-names: Gandolfi
+    given-names: Philipp
+    affiliation: Gandolfi Insight
+    orcid: "https://orcid.org/0009-0001-6326-384X"
+preferred-citation:
+  type: report
+  title: "Smart Order Routing for Forwarders: Finding and Proving the Best Available Price in Seconds"
+  authors:
+    - family-names: Gandolfi
+      given-names: Philipp
+      orcid: "https://orcid.org/0009-0001-6326-384X"
+  year: 2026
+  doi: "10.5281/zenodo.25084283"
+  institution:
+    name: Gandolfi Insight

@@ -1,0 +1,42 @@
+%% SPDX-License-Identifier: Apache-2.0
+%% Systemkontext: Wer liefert dem Router Daten, wer rechnet den Kundenpreis.
+flowchart LR
+  Kunde["Kunde: Portal, API, EDI, E-Mail"]
+  Verkauf["Verkauf"]
+  Einkauf["Einkauf: Kontrakte und Mengenzusagen"]
+  Desk["Pricing-Desk"]
+  Quellen["Carrier, Agenten, Plattformen, Fahrpläne"]
+  Index["Marktindex, nur Referenz"]
+  Sanktion["Sanktionsprüfung"]
+  Kern["Kernsystem, z. B. CargoWise: rechnet den Kundenpreis"]
+  subgraph Router["Smart Order Router"]
+    K1["K1 Intake"]
+    K2["K2 Rate Book"]
+    K3["K3 Integration"]
+    K4["K4 Routing"]
+    K5["K5 Pricing"]
+    K6["K6 Ausführung"]
+    K7["K7 Nachweis"]
+    K8["K8 Cockpit"]
+  end
+  Kunde --> K1
+  Verkauf --> K1
+  K1 --> K4
+  Quellen --> K3
+  Index -. Referenz .-> K3
+  K3 --> K2
+  Einkauf --> K2
+  K2 -- Schnappschuss --> K4
+  Sanktion -- hartes Tor --> K4
+  K4 --> K5
+  K5 -- Gebührensatz und Kurs --> Kern
+  Kern -- All-in-Betrag --> K5
+  K5 --> K6
+  K6 -- Offerte --> Kunde
+  K6 -- Buchung --> K3
+  K3 --> Quellen
+  K5 --> K7
+  K6 --> K7
+  K7 --> K8
+  Desk --> K8
+  K8 -- Freigabe --> K5

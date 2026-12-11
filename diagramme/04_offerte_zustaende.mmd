@@ -1,0 +1,26 @@
+%% SPDX-License-Identifier: Apache-2.0
+%% Zustände einer Offerte. Verbindlich wird sie nur über eine bewachte Kante.
+stateDiagram-v2
+  [*] --> Geprueft
+  Geprueft --> Indikativ: Schnittstelle offen, Abgleich ausserhalb Toleranz oder Schätzung
+  Geprueft --> MitPlatzvorbehalt: alles erfüllt ausser festem Platz
+  Geprueft --> Verbindlich: bewachte Kante erfüllt
+  Geprueft --> BeimDesk: Lücke, offene Strafregel oder keine zulässige Option
+  BeimDesk --> Indikativ: Desk gibt indikativ frei
+  BeimDesk --> Verbindlich: Desk gibt verbindlich frei
+  BeimDesk --> Geschlossen: Desk lehnt ab
+  MitPlatzvorbehalt --> Verbindlich: Platz bestätigt
+  Indikativ --> Gesendet
+  MitPlatzvorbehalt --> Gesendet
+  Verbindlich --> Gesendet
+  Gesendet --> Angenommen
+  Gesendet --> Abgelehnt
+  Gesendet --> Abgelaufen
+  Angenommen --> BuchungAngefragt
+  BuchungAngefragt --> Bestaetigt
+  BuchungAngefragt --> Abgesagt
+  Abgesagt --> Geprueft: Re-Routing als neue Version
+  Abgelehnt --> Geschlossen
+  Abgelaufen --> Geschlossen
+  Bestaetigt --> [*]
+  Geschlossen --> [*]

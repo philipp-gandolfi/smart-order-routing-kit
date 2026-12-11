@@ -1,0 +1,23 @@
+﻿Nr;Bereich;Datenobjekt;Wozu der Router es braucht;Pflicht für verbindliche Offerte;Quelle oder System;Format;Verantwortlich;Aktualisierung;Gültigkeit erfasst (ja/nein);Herkunft erfasst (ja/nein);Nutzungsrecht geklärt (ja/nein/offen);Vollständigkeit (%);Stichprobe geprüft (Anzahl);Lücke;Massnahme;Termin;Evidenz
+1;Raten;Kontraktraten;Einkauf je Lane und Equipment;ja;;;;;;;;;;;;;
+2;Raten;Spotraten;Einkauf mit kurzer Gültigkeit;ja;;;;;;;;;;;;;
+3;Raten;Agentenraten (Vor- und Nachlauf, lokale Kosten);Preis von Tür zu Tür;ja;;;;;;;;;;;;;
+4;Raten;Plattform- und Tarifraten;Zusätzliche Quellen im Vergleich;nein;;;;;;;;;;;;;
+5;Raten;Marktindex;Nur Referenz, nie Verkaufspreis;nein;;;;;;;;;;;;;
+6;Gebühren;Gebührenkatalog mit Pflichtgebühren je Produkt;Vollständiger All-in-Preis;ja;;;;;;;;;;;;;
+7;Gebühren;Abbildung der Gebührencodes der Gegenstellen;Vergleichbarkeit der Quellen;ja;;;;;;;;;;;;;
+8;Gebühren;Zuschläge (z. B. Treibstoff, Saison, Gefahrgut);Vollständiger All-in-Preis;ja;;;;;;;;;;;;;
+9;Währung;Devisenkurse mit Quelle und Zeitstempel;Umrechnung im Schnappschuss;ja;;;;;;;;;;;;;
+10;Fahrplan;Abfahrten, Cut-offs, Transitzeiten;Harte Restriktion und Transitzeit;ja;;;;;;;;;;;;;
+11;Leistung;Zuverlässigkeit je Carrier und Lane (Beobachtungen, Zeitraum);Kundenwert;nein;;;;;;;;;;;;;
+12;Kapazität;Platzstatus (fest, vorläufig, unbestätigt);Art der Offerte;ja;;;;;;;;;;;;;
+13;Kontrakte;Mengenzusagen: Zusage, Erfüllung, Prognose, Strafregel;Opportunitätskosten m;ja;;;;;;;;;;;;;
+14;Kunden;Kundenvereinbarungen und Kundentarife;Vorrang vor der Policy;ja;;;;;;;;;;;;;
+15;Stammdaten;Orte (UN/LOCODE);Eindeutige Schlüssel;ja;;;;;;;;;;;;;
+16;Stammdaten;Parteien (Kunden, Carrier, Agenten) mit Codes;Schlüssel und Sanktionsprüfung;ja;;;;;;;;;;;;;
+17;Compliance;Sanktions- und Sperrlistenprüfung;Hartes Tor vor jeder Buchung;ja;;;;;;;;;;;;;
+18;Historie;Anfragen und Offerten mit Zeitstempel und Preisgrundlage;Ausgangswerte Antwortzeit und Trefferquote;nein;;;;;;;;;;;;;
+19;Historie;Buchungen und Absagen der Carrier;Buchungserfolg und Re-Routing;nein;;;;;;;;;;;;;
+20;Historie;Rechnungen (Einkauf und Verkauf);Nachkalkulation;nein;;;;;;;;;;;;;
+21;Kernsystem;Schnittstelle zum Rechnen und Zurücklesen der Offerte;Bewachte Kante «verbindlich»;ja;;;;;;;;;;;;;
+22;Policy;Gewichte, Toleranz, Marge, Untergrenze, Pflichtgebühren;Entscheidungsregel;ja;;;;;;;;;;;;;

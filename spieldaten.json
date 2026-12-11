@@ -1,0 +1,122 @@
+{
+  "hinweis": "SPIELDATEN. Erfunden. Kein Kunden-, Carrier- oder Vertragsbezug.",
+  "entscheidzeit": "2026-12-10T10:00:00Z",
+  "kernsystem": {
+    "bezeichnung": "führendes Speditionssystem (Beispiel: CargoWise)",
+    "schnittstelle_belegt": true,
+    "abgleich": "simuliert"
+  },
+  "anfrage": {
+    "request_id": "REQ-0001",
+    "kanal": "Portal",
+    "quelle_nachricht_id": "PORTAL-20261210-0001",
+    "von_locode": "XXAAA",
+    "nach_locode": "YYBBB",
+    "equipment": "40GP",
+    "container": 1,
+    "gefahrgut": false,
+    "bereit_ab": "2026-12-14"
+  },
+  "fx_snapshot": {
+    "fx_snapshot_id": "FX-20261210-0955",
+    "quelle": "SPIELDATEN",
+    "kurse": {
+      "EURUSD": "1.10"
+    }
+  },
+  "rate_snapshot": {
+    "rate_snapshot_id": "RS-20261210-0955",
+    "katalog_version": "GK-1.0",
+    "rundung": "je Position auf 0.01 USD, kaufmaennisch",
+    "optionen": [
+      {
+        "option_id": "A",
+        "quelle": "Kontrakt",
+        "carrier": "Carrier A",
+        "kontrakt_id": "K-A-2026",
+        "equipment": "40GP",
+        "gefahrgut_erlaubt": false,
+        "cut_off": "2026-12-15",
+        "sanktionspruefung": "frei",
+        "transit_tage": 25,
+        "zuverlaessigkeit": "0.90",
+        "platz": "fest",
+        "geschaetzt": false,
+        "charges": [
+          {"code": "FRT", "basis": "container", "betrag": "1150", "waehrung": "USD"},
+          {"code": "BAF", "basis": "container", "betrag": "250", "waehrung": "USD"},
+          {"code": "THC", "basis": "container", "betrag": "105", "waehrung": "USD"},
+          {"code": "DOC", "basis": "sendung", "betrag": "50", "waehrung": "EUR"}
+        ]
+      },
+      {
+        "option_id": "B",
+        "quelle": "Spot",
+        "carrier": "Carrier B",
+        "kontrakt_id": null,
+        "equipment": "40GP",
+        "gefahrgut_erlaubt": false,
+        "cut_off": "2026-12-16",
+        "sanktionspruefung": "frei",
+        "transit_tage": 24,
+        "zuverlaessigkeit": "0.85",
+        "platz": "fest",
+        "geschaetzt": false,
+        "charges": [
+          {"code": "ALL", "basis": "container", "betrag": "1445", "waehrung": "USD"},
+          {"code": "DOC", "basis": "sendung", "betrag": "50", "waehrung": "EUR"}
+        ]
+      },
+      {
+        "option_id": "C",
+        "quelle": "Agent",
+        "carrier": "Carrier C",
+        "kontrakt_id": null,
+        "equipment": "40GP",
+        "gefahrgut_erlaubt": false,
+        "cut_off": "2026-12-17",
+        "sanktionspruefung": "frei",
+        "transit_tage": 30,
+        "zuverlaessigkeit": "0.80",
+        "platz": "vorlaeufig",
+        "geschaetzt": false,
+        "charges": [
+          {"code": "FRT", "basis": "container", "betrag": "1200", "waehrung": "USD"},
+          {"code": "BAF", "basis": "container", "betrag": "250", "waehrung": "USD"},
+          {"code": "THC", "basis": "container", "betrag": "95", "waehrung": "USD"},
+          {"code": "DOC", "basis": "sendung", "betrag": "50", "waehrung": "EUR"}
+        ]
+      },
+      {
+        "option_id": "D",
+        "quelle": "Spot",
+        "carrier": "Carrier D",
+        "kontrakt_id": null,
+        "equipment": "40GP",
+        "gefahrgut_erlaubt": false,
+        "cut_off": "2026-12-12",
+        "sanktionspruefung": "frei",
+        "transit_tage": 22,
+        "zuverlaessigkeit": "0.82",
+        "platz": "fest",
+        "geschaetzt": false,
+        "charges": [
+          {"code": "ALL", "basis": "container", "betrag": "1380", "waehrung": "USD"},
+          {"code": "DOC", "basis": "sendung", "betrag": "50", "waehrung": "EUR"}
+        ]
+      }
+    ]
+  },
+  "allokation": [
+    {
+      "kontrakt_id": "K-A-2026",
+      "carrier": "Carrier A",
+      "periode_ende": "2026-12-31",
+      "mqc_container": 120,
+      "erfuellt_bestaetigt": 112,
+      "erwartet_bis_periodenende": 5,
+      "strafe_je_container_usd": "400",
+      "strafregel_maschinenlesbar": true
+    }
+  ]
+}

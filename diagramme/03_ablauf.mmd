@@ -1,0 +1,35 @@
+%% SPDX-License-Identifier: Apache-2.0
+%% Ablauf einer Anfrage. Ohne belegte Schnittstelle zum Kernsystem gibt es den Zweig «verbindlich» nicht.
+sequenceDiagram
+  participant Ku as Kunde
+  participant K1 as K1 Intake
+  participant R as K4 und K5
+  participant K2 as K2 Rate Book
+  participant Ke as Kernsystem
+  participant K6 as K6 Ausführung
+  participant K7 as K7 Nachweis
+  participant D as Pricing-Desk
+  Ku->>K1: Anfrage
+  K1->>R: Request mit fachlicher ID
+  R->>K2: Schnappschuss anfordern
+  K2-->>R: Raten, Gebühren, Kurse, Allokation
+  alt Kernformel entscheidet automatisch
+    R->>Ke: Gebührensatz und Devisen-Schnappschuss
+    Ke-->>R: All-in-Betrag
+    R->>K7: Nachweis mit beiden Beträgen und Differenz
+    R->>K6: Offerte verbindlich, mit Platzvorbehalt oder indikativ
+    K6->>Ku: Offerte
+  else Lücke, offene Strafregel oder Differenz
+    R->>D: Fall zur Freigabe
+    D->>R: Entscheid mit Begründung
+    R->>K7: Nachweis mit Freigabe
+  end
+  Ku->>K6: Zusage
+  K6->>Ke: Buchung über K3 auslösen
+  alt Absage oder kein Platz
+    K6->>R: nächste zulässige Option
+    R->>Ku: neue Version der Offerte
+  else bestätigt
+    K6->>K2: bestätigte Menge zur Allokation
+    K6->>K7: Referenz des Carriers
+  end

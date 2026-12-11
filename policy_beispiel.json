@@ -1,0 +1,28 @@
+{
+  "hinweis": "SPIELDATEN. Beispiel einer versionierten Best-Execution-Policy. Die Werte sind keine Empfehlung; sie legt die Geschaeftsleitung fest.",
+  "policy_id": "BE-POLICY",
+  "version": "1.0",
+  "gueltig_ab": "2026-12-01",
+  "freigegeben_von": "Geschaeftsleitung (Rolle)",
+  "gewichte": {
+    "preis": "0.50",
+    "transit": "0.20",
+    "zuverlaessigkeit": "0.20",
+    "platz": "0.10"
+  },
+  "platzwerte": {
+    "fest": "1.0",
+    "vorlaeufig": "0.5",
+    "unbestaetigt": "0.0"
+  },
+  "toleranz_delta": "0.03",
+  "marge": "0.15",
+  "preisuntergrenze_usd_je_container": "1500",
+  "preis_der_besten_kundenoption_uebernehmen": true,
+  "pflichtgebuehren": ["FRT", "BAF", "THC", "DOC"],
+  "gebuehrenkatalog": {
+    "ALL": ["FRT", "BAF", "THC"]
+  },
+  "abgleich_toleranz_usd": "0.01",
+  "gueltigkeit_offerte_stunden": 72
+}
